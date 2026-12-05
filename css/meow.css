@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffeef8 0%, #fff5f0 50%, #f0f4ff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.main-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3);
+    max-width: 400px;
+    width: 100%;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gif-container {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gif-container:hover {
+    transform: scale(1.02);
+}
+
+.meow-gif {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 20px;
+}
+
+.meow-button {
+    padding: 16px 45px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff9ec7 0%, #ffc3d8 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 158, 199, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.meow-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.meow-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 158, 199, 0.5);
+    background: linear-gradient(135deg, #ff85b3 0%, #ffb0cc 100%);
+}
+
+.meow-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.meow-button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(255, 158, 199, 0.4);
+}
+
+.meow-button.clicked {
+    animation: pulse 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .main-box {
+        padding: 30px 20px;
+        gap: 25px;
+        border-radius: 25px;
+    }
+
+    .meow-gif {
+        max-width: 240px;
+    }
+
+    .meow-button {
+        padding: 14px 40px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    .main-box {
+        padding: 25px 15px;
+        gap: 20px;
+    }
+
+    .meow-gif {
+        max-width: 200px;
+    }
+
+    .meow-button {
+        padding: 12px 35px;
+        font-size: 16px;
+    }
+}
